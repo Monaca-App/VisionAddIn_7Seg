@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<VisionEmulatorConfig>
+  <Channel Name="Vision_7Seg_Cam" Mode="SyntheticHttpMjpeg" Preset="SevenSegMeter" BindAddress="127.0.0.1" Port="18104" Width="640" Height="480">
+    <Steps>
+      <Step Name="Step1_OK" RelativeImagePath="TestImages\01_ok.png" ExpectedLabel="OK" WorkValue="12.34" />
+      <Step Name="Step2_NG" RelativeImagePath="TestImages\02_ng.png" ExpectedLabel="NG" WorkValue="99.99" />
+    </Steps>
+  </Channel>
+</VisionEmulatorConfig>
