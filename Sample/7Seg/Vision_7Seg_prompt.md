@@ -11,3 +11,6 @@
 ## 実行手順
 1. `Vision.exe` の「フォルダを開く」から `TestImages` フォルダを選択して撮像・判定を確認します。
 2. `VisionEmulator.exe` を使用する場合は `Vision_7Seg.vemu.xml` を読み込んで配信を開始します。
+
+## 引数補足
+* `Vis_Read7Seg` の第 3 引数（`AUTO`）は現行ホスト実装では任意予約引数として扱われます。
