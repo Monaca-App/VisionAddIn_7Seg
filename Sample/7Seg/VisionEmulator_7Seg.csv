@@ -1,0 +1,19 @@
+; ==============================================================================
+; Vision Macro Script: VisionEmulator_7Seg
+; 目的: VisionEmulator 仮想7セグ計器 (Port 18104) と連携した7セグ数値読取サンプル
+; 生成AI: Antigravity
+; ==============================================================================
+
+COMMAND, "VisionEmulator_7Seg", "RESULT"
+; VisionEmulator 連携 7セグメントLED数値読取(小数点自動検出)サンプル
+,PARAM, CAM_URL, Text, "仮想カメラURL", "http://127.0.0.1:18104/snapshot.png"
+,PARAM, DIGITS_POLARITY, Text, "桁数・極性", "4,LIGHT_ON_DARK"
+,PARAM, DECIMAL_MODE, Text, "小数点検出", "AUTO"
+
+,SEQUENCE, 010, Cam_Open, "$CAM_URL$", "640x480", "Vision_7Seg_Cam"
+,SEQUENCE, 020, Cam_SetROI, "ROI_7SEG", "0.20,0.30,0.60,0.40"
+,SEQUENCE, 030, Cam_Capture, "FRAME_1"
+,SEQUENCE, 040, Vis_Read7Seg, "ROI_7SEG", "$DIGITS_POLARITY$", "$DECIMAL_MODE$"
+,SEQUENCE, 050, Cam_PasteToCell, "G10:K20", "ANNOTATED", "FIT"
+,SEQUENCE, 060, Cam_Close
+,SEQUENCE, 070, Exit
